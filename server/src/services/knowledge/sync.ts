@@ -115,7 +115,7 @@ export async function syncSources(
     const ins = await db.from('source_chunks').insert(
       d.chunks.map((text, i) => ({ origin: d.origin, ref: d.ref, chunk_idx: i, text, embedding: JSON.stringify(vecs[i]) }))
     )
-    if (ins.error) throw new Error(`insert chunks: ${ins.error.message}`)
+    if (ins.error) throw new Error(`insert chunks (${d.origin} ${d.ref}): ${ins.error.message} ${ins.error.details ?? ""}`)
     r.indexed++
     r.chunks += d.chunks.length
     log(`◆ ${d.origin} ${d.chunks.length}조각 ${d.ref}`)

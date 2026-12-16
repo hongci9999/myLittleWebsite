@@ -16,8 +16,16 @@ export function cleanText(text: string): string {
     .replace(/<[^>]+>/g, ' ')
     .replace(/[ \t]+/g, ' ')
     .replace(/\n\s*\n+/g, '\n\n')
+    .replace(BROKEN, '')
     .trim()
 }
+
+/** Postgres JSON이 거부하는 문자: 널 문자, 짝 없는 서로게이트(\u 이스케이프를 풀거나 이모지 중간을 자르면 생김) */
+const BROKEN = /\u0000|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g
+
+/** 서로게이트 쌍(이모지 등) 사이를 가리키면 한 칸 앞으로 */
+const safeCut = (text: string, at: number) =>
+  at > 0 && at < text.length && /[\uDC00-\uDFFF]/.test(text[at]) && /[\uD800-\uDBFF]/.test(text[at - 1]) ? at - 1 : at
 
 /** 약 1,000자씩, 150자 겹침. 뒤쪽 절반에서 문단 → 줄 → 문장 → 공백 경계 순으로 자른다 */
 export function chunkText(text: string): string[] {
@@ -36,10 +44,11 @@ export function chunkText(text: string): string[] {
         }
       }
     }
+    end = safeCut(text, end)
     const piece = text.slice(i, end).trim()
     if (piece) out.push(piece)
     if (end >= text.length) break
-    i = end - OVERLAP
+    i = safeCut(text, end - OVERLAP)
   }
   return out
 }

@@ -82,7 +82,7 @@ export default function BootcampPage() {
 
       {doc && (prev || next) ? (
         <nav
-          aria-label="다른 프로젝트 기록"
+          aria-label="다른 기록"
           className="mt-14 grid gap-3 border-t border-border/60 pt-6 sm:grid-cols-2"
         >
           {prev ? (
@@ -90,7 +90,7 @@ export default function BootcampPage() {
               to={`/bootcamp/${prev.slug}`}
               className="rounded-xl border border-border/60 p-4 no-underline transition-colors hover:border-primary/40 hover:bg-muted/40"
             >
-              <span className="text-xs text-muted-foreground">← 이전 프로젝트</span>
+              <span className="text-xs text-muted-foreground">← 이전 기록</span>
               <span className="mt-1 block text-sm font-medium text-foreground">{prev.title}</span>
             </Link>
           ) : (
@@ -101,7 +101,7 @@ export default function BootcampPage() {
               to={`/bootcamp/${next.slug}`}
               className="rounded-xl border border-border/60 p-4 text-right no-underline transition-colors hover:border-primary/40 hover:bg-muted/40"
             >
-              <span className="text-xs text-muted-foreground">다음 프로젝트 →</span>
+              <span className="text-xs text-muted-foreground">다음 기록 →</span>
               <span className="mt-1 block text-sm font-medium text-foreground">{next.title}</span>
             </Link>
           ) : null}

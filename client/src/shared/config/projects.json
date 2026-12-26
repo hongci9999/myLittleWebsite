@@ -5,6 +5,12 @@
     "summary": "차량 투입 순서와 셀 배정을 5가지 전략으로 예측하고, 언리얼 가상 공장에서 실행해 비교하는 시스템. 선착순 대비 60대 완료 19시간 49분 → 16시간 52분, 납기 지연 11 → 0대. AGV 12대의 통행 판단은 ROS 2 노드로 분리.",
     "meta": "현대오토에버 모빌리티 SW스쿨 · 2026.12 · 5인 팀장 · 언리얼 디지털 트윈·ROS 2 연동",
     "docPath": "/bootcamp/cello-digital-twin",
+    "extraDocs": [
+      {
+        "label": "언리얼 작업 기록 보기",
+        "path": "/bootcamp/cello-unreal"
+      }
+    ],
     "screenshotSrc": "https://oxyvknvysslhwmqakuow.supabase.co/storage/v1/object/public/bootcamp/cello/p017.webp",
     "screenshotAlt": "CELLO 셀 생산 디지털 트윈 — 언리얼 공장 레이아웃 슬라이드",
     "tags": [

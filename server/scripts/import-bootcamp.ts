@@ -1,7 +1,8 @@
 /**
  * 부트캠프 프로젝트 기록 폴더 → DB(bootcamp_docs) + Storage(bootcamp 버킷)
- * 실행: npm run import-bootcamp -w server -- <폴더> [--dry]   (폴더 = *.md + images/)
+ * 실행: npm run import-bootcamp -w server -- <폴더> [--dry] [--only slug,slug]   (폴더 = *.md + images/)
  *   --dry: 로그인·업로드 없이 파싱 결과만 출력
+ *   --only: 그 문서와 이미지만 올린다. 순서(sort_order)는 폴더 전체 기준이라 폴더에는 전체 문서가 있어야 한다
  *
  * - 이미지: 본문이 참조하는 images/… 만 버킷에 같은 경로로 업로드(덮어쓰기).
  *   안 쓰인 슬라이드(팀원 실명 표지 등)는 공개 버킷에 올리지 않는다.
@@ -56,14 +57,20 @@ export function referencedImages(mdFiles: string[]): string[] {
 }
 
 async function main() {
-  const [dir, flag] = process.argv.slice(2)
-  if (!dir) throw new Error('사용법: import-bootcamp <폴더> [--dry]')
-  const dry = flag === '--dry'
+  const [dir, ...flags] = process.argv.slice(2)
+  if (!dir) throw new Error('사용법: import-bootcamp <폴더> [--dry] [--only slug,slug]')
+  const dry = flags.includes('--dry')
+  const onlyAt = flags.indexOf('--only')
+  const only = onlyAt >= 0 ? (flags[onlyAt + 1] ?? '').split(',').filter(Boolean) : null
+  if (only && !only.length) throw new Error('--only 뒤에 slug를 적어 주세요')
   const url = process.env.SUPABASE_URL!
   const imageBase = `${url}/storage/v1/object/public/${BUCKET}`
   const mdNames = readdirSync(dir).filter((n) => n.endsWith('.md'))
   const mdTexts = mdNames.map((n) => readFileSync(path.join(dir, n), 'utf8'))
-  const imageKeys = referencedImages(mdTexts)
+  const missing = only?.filter((s) => !mdNames.includes(`${s}.md`)) ?? []
+  if (missing.length) throw new Error('폴더에 없는 slug: ' + missing.join(', '))
+  const isTarget = (slug: string) => !only || only.includes(slug)
+  const imageKeys = referencedImages(mdTexts.filter((_, i) => isTarget(mdNames[i].replace(/\.md$/, ''))))
   const docs = mdNames
     .map((n, i) => {
       const { front, body } = parseFrontmatter(mdTexts[i])
@@ -73,7 +80,7 @@ async function main() {
     .sort((a, b) =>
       a.slug === 'index' ? -1 : b.slug === 'index' ? 1 : (a.front.date ?? '').localeCompare(b.front.date ?? '')
     )
-  const rows = docs.map((d, i) => ({
+  const allRows = docs.map((d, i) => ({
     slug: d.slug,
     title: d.front.title || d.slug,
     date: d.front.date,
@@ -83,6 +90,7 @@ async function main() {
     sort_order: i,
     updated_at: new Date().toISOString(),
   }))
+  const rows = allRows.filter((r) => isTarget(r.slug))
   if (dry) {
     for (const r of rows) {
       const links = [...r.body_md.matchAll(/\]\((\/bootcamp[^)]*|[^)]*\.md[^)]*)\)/g)].map((m) => m[1])

@@ -212,6 +212,15 @@ export default function ProjectCard({ project }: Props) {
               기록 보기 →
             </Link>
           ) : null}
+          {project.extraDocs?.map((extra) => (
+            <Link
+              key={extra.path}
+              to={extra.path}
+              className="inline-flex items-center gap-2 rounded-xl border border-primary/40 bg-background px-4 py-2.5 text-sm font-semibold text-primary no-underline transition-colors hover:border-primary/60 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              {extra.label} →
+            </Link>
+          ))}
           {project.repoUrl ? (
             <a
               href={project.repoUrl}

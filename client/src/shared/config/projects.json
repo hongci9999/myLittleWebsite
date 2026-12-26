@@ -246,6 +246,22 @@
     "status": "archived"
   },
   {
+    "id": "active-suspension",
+    "title": "무인차량 능동 서스펜션",
+    "summary": "부상자를 후송하는 무인차량(UGV)의 흔들림을 줄이기 위해, 스프링·댐퍼 위에 액추에이터를 직렬로 얹는 Series Active Suspension을 연구한 기계공학 졸업 프로젝트. MATLAB/Simulink 1/4·1/2 차량 모델과 PID 제어로 효과를 검증하고 ISO 2631 진동 평가 지표로 비교했다. 노이즈·충격 복합 조건 시뮬레이션에서 가중 RMS가 피치 49%, 롤 59% 감소. 1/10 RC카에는 3D 프린팅한 마운트로 서보 4개를 달고, ESP32와 IMU로 기울기를 추정해 자세를 보정하도록 구현했다.",
+    "meta": "홍익대 기계시스템디자인공학과 · 2024 졸업작 · 4인 팀",
+    "screenshotSrc": "/projects/active-suspension/simulation.png",
+    "screenshotAlt": "1/2 차량 모델 블록 선도와 롤 각속도 응답 그래프 — 능동 서스펜션 적용 시 진동 폭이 크게 줄어든다",
+    "tags": [
+      "MATLAB/Simulink",
+      "PID 제어",
+      "ESP32",
+      "IMU",
+      "기계공학"
+    ],
+    "status": "archived"
+  },
+  {
     "id": "hicc-expo-project",
     "title": "HICC 동아리 박람회",
     "summary": "홍익대 중앙 프로그래밍 동아리 HICC 박람회용 웹 앱. 강의 종료 위치·선호 음식을 고르면 홍대 맛집을 추천하고, 네이버 지도로 식당을 확인한 뒤 등록하면 같은 식당을 고른 식사 메이트와 매칭된다.",

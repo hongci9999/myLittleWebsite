@@ -54,7 +54,7 @@
 
 ### 부트캠프 기록 (`/bootcamp`)
 
-현대오토에버 모빌리티 SW스쿨 팀 프로젝트 5건의 기록. 본문은 DB `bootcamp_docs`, 슬라이드는 Supabase Storage `bootcamp` 버킷. 프로젝트 페이지 카드의 「기록 보기」로 진입하고, 대화창·MCP가 `get_project_record`로 전문을 읽는다. 올리기·갱신: `npm run import-bootcamp -w server -- <폴더>`. 설계 [ADR 0031](decisions/0031-bootcamp-docs.md), API [api-spec §17](api-spec.md), 스키마 [bootcamp SQL](plans/2026-10-26-bootcamp-docs.sql).
+현대오토에버 모빌리티 SW스쿨 팀 프로젝트 7건의 기록. 본문은 DB `bootcamp_docs`, 슬라이드는 Supabase Storage `bootcamp` 버킷. 프로젝트 페이지 카드의 「기록 보기」로 진입하고, 대화창·MCP가 `get_project_record`로 전문을 읽는다. 올리기·갱신: `npm run import-bootcamp -w server -- <폴더>`. 설계 [ADR 0031](decisions/0031-bootcamp-docs.md), API [api-spec §17](api-spec.md), 스키마 [bootcamp SQL](plans/2026-10-26-bootcamp-docs.sql).
 
 ### AI 채우기 진행 표시
 

@@ -2,6 +2,12 @@
 
 월별 변경 내역. 항목 분류(Added / Changed / Fixed 등)는 [Keep a Changelog](https://keepachangelog.com/) 관례를 따릅니다.
 
+## 2026년 12월
+
+### Added
+
+- **부트캠프 기록 2건 추가** — SFaaS 라인 가동 모니터링(FLOW), CELLO 셀 생산 디지털 트윈(언리얼·ROS 2). 과정 소개를 7건 기준으로 갱신하고 프로젝트 카드 2개를 추가했다.
+
 ## 2026년 10월
 
 ### Added

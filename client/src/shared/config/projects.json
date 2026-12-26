@@ -1,5 +1,37 @@
 [
   {
+    "id": "bootcamp-cello-digital-twin",
+    "title": "CELLO 셀 생산 디지털 트윈",
+    "summary": "차량 투입 순서와 셀 배정을 5가지 전략으로 예측하고, 언리얼 가상 공장에서 실행해 비교하는 시스템. 선착순 대비 60대 완료 19시간 49분 → 16시간 52분, 납기 지연 11 → 0대. AGV 12대의 통행 판단은 ROS 2 노드로 분리.",
+    "meta": "현대오토에버 모빌리티 SW스쿨 · 2026.12 · 5인 팀장 · 언리얼 디지털 트윈·ROS 2 연동",
+    "docPath": "/bootcamp/cello-digital-twin",
+    "screenshotSrc": "https://oxyvknvysslhwmqakuow.supabase.co/storage/v1/object/public/bootcamp/cello/p017.webp",
+    "screenshotAlt": "CELLO 셀 생산 디지털 트윈 — 언리얼 공장 레이아웃 슬라이드",
+    "tags": [
+      "Unreal",
+      "디지털트윈",
+      "ROS2",
+      "부트캠프"
+    ],
+    "status": "archived"
+  },
+  {
+    "id": "bootcamp-sfaas-line-monitoring",
+    "title": "FLOW 라인 가동 모니터링",
+    "summary": "설비 39대의 상태를 1초마다 판정해 3D 공장 배치도로 보여 주고, 고장 시 AI 계획수정 보고서 → 결재 → 계획 반영까지 잇는 관제 시스템. 측정 도구를 만들어 프론트 상시 JS 시간 63% 감소, 3D 재표시 454 → 60ms.",
+    "meta": "현대오토에버 모빌리티 SW스쿨 · 2026.11 · 5인 · UI 기획·프론트엔드 개발",
+    "docPath": "/bootcamp/sfaas-line-monitoring",
+    "screenshotSrc": "https://oxyvknvysslhwmqakuow.supabase.co/storage/v1/object/public/bootcamp/sfaas/p029.webp",
+    "screenshotAlt": "FLOW 라인 가동 모니터링 — 3D 메인 대시보드 슬라이드",
+    "tags": [
+      "Vue",
+      "Three.js",
+      "모니터링",
+      "부트캠프"
+    ],
+    "status": "archived"
+  },
+  {
     "id": "bootcamp-vision-kitting",
     "title": "AI 비전 키팅 검사 시스템",
     "summary": "조립 전 트레이의 나사·못 8종(길이만 다른 것 포함)을 인식해 누락·혼입을 판정하고 추가·제거할 부품까지 안내하는 비전 검사 시스템. 6가지 방식을 비교해 YOLO26s 선정(mAP50 0.963 · 70.77 FPS), HDBSCAN으로 작업 군집을 고른다.",
